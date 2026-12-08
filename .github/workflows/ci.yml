@@ -13,8 +13,9 @@ jobs:
         timeout-minutes: 10
         env:
             PUBLIC_ENV: production
-            PUBLIC_BACKEND_URL: ${{ vars.PUBLIC_BACKEND_URL || 'http://localhost:4000' }}
-            PUBLIC_BACKEND_URL_LIVE: ${{ vars.PUBLIC_BACKEND_URL_LIVE || 'http://localhost:4001' }}
+            DATABASE_URL: ${{ vars.DATABASE_URL || 'http://localhost:4001' }}
+            DATABASE_URL_TEST: ${{ vars.DATABASE_URL_TEST || 'http://localhost:4000' }}
+            CORS_ORIGINS: http://localhost:4321
 
         steps:
             - name: Checkout code
