@@ -2,7 +2,7 @@ import { z } from "zod";
 import "dotenv/config";
 
 const envSchema = z.object({
-  NODE_ENV: z.enum(["test", "production"]).default("test"),
+  PUBLIC_ENV: z.enum(["test", "production"]).default("test"),
   PORT: z.coerce.number().int().positive().default(4000),
   DATABASE_URL: z.string().min(1),
   DATABASE_URL_TEST: z.string().min(1).optional(),

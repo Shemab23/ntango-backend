@@ -4,9 +4,14 @@ import { getEnv } from "./env";
 
 let pool: Pool | null = null;
 
+export const databaseUrl =
+  getEnv().PUBLIC_ENV == "test"
+    ? getEnv().DATABASE_URL_TEST
+    : getEnv().DATABASE_URL;
+
 export function getPool(): Pool {
   if (!pool) {
-    pool = new Pool({ connectionString: getEnv().DATABASE_URL_TEST });
+    pool = new Pool({ connectionString: databaseUrl });
   }
   return pool;
 }
